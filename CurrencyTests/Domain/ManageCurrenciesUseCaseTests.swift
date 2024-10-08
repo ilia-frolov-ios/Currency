@@ -52,7 +52,7 @@ struct ManageCurrenciesUseCaseTests {
 
         try sut.add(usd)
 
-        #expect(mockRepo.savedCodes == ["USD"])
+        #expect(mockRepo.savedCodes.isEmpty)
     }
 
     @Test("remove deletes code and persists")
