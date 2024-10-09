@@ -4,7 +4,7 @@
 
 // MARK: - MockExchangeRateRepository
 
-final class MockExchangeRateRepository: ExchangeRateRepository {
+final class MockExchangeRateRepository: ExchangeRateRepository, @unchecked Sendable {
     var stubbedRates: ExchangeRate?
     var stubbedError: Error?
     private(set) var fetchCallCount = 0

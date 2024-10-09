@@ -4,7 +4,7 @@
 
 // MARK: - MockCurrencyRepository
 
-final class MockCurrencyRepository: CurrencyRepository {
+final class MockCurrencyRepository: CurrencyRepository, @unchecked Sendable {
     var stubbedCurrencies: [Currency] = []
     var stubbedCodes: [String] = []
     var stubbedError: Error?

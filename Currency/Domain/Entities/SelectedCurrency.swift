@@ -4,7 +4,7 @@ import Foundation
 
 // MARK: - SelectedCurrency
 
-struct SelectedCurrency: Identifiable, Equatable {
+struct SelectedCurrency: Identifiable, Equatable, Sendable {
     let currency: Currency
     var convertedValue: Double
 

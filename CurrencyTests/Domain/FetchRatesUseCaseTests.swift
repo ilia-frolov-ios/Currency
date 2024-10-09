@@ -9,17 +9,21 @@ import Testing
 @Suite("FetchRatesUseCase")
 struct FetchRatesUseCaseTests {
 
-    let mockRepo = MockExchangeRateRepository()
-    lazy var sut = DefaultFetchRatesUseCase(repository: mockRepo)
+    let mockRepo: MockExchangeRateRepository
+    let sut: DefaultFetchRatesUseCase
 
-    let stubRates = ExchangeRate(
-        base: "USD",
-        rates: ["EUR": 0.92, "CZK": 23.1],
-        timestamp: Date()
-    )
+    init() {
+        mockRepo = MockExchangeRateRepository()
+        sut = DefaultFetchRatesUseCase(repository: mockRepo)
+    }
 
     @Test("fetches rates from repository with correct base")
-    mutating func fetchPassesBaseToRepo() async throws {
+    func fetchPassesBaseToRepo() async throws {
+        let stubRates = ExchangeRate(
+            base: "USD",
+            rates: ["EUR": 0.92, "CZK": 23.1],
+            timestamp: Date()
+        )
         mockRepo.stubbedRates = stubRates
 
         let result = try await sut.execute(base: "USD")
@@ -29,7 +33,7 @@ struct FetchRatesUseCaseTests {
     }
 
     @Test("propagates repository error")
-    mutating func fetchPropagatesError() async {
+    func fetchPropagatesError() async {
         mockRepo.stubbedError = URLError(.notConnectedToInternet)
 
         await #expect(throws: URLError.self) {
@@ -38,7 +42,12 @@ struct FetchRatesUseCaseTests {
     }
 
     @Test("calls repository exactly once per execute")
-    mutating func fetchCallsRepoOnce() async throws {
+    func fetchCallsRepoOnce() async throws {
+        let stubRates = ExchangeRate(
+            base: "USD",
+            rates: ["EUR": 0.92, "CZK": 23.1],
+            timestamp: Date()
+        )
         mockRepo.stubbedRates = stubRates
 
         _ = try await sut.execute(base: "USD")
