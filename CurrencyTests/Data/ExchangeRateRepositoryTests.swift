@@ -7,6 +7,7 @@ import Testing
 // MARK: - ExchangeRateRepositoryTests
 
 @Suite("ExchangeRateRepository")
+@MainActor
 struct ExchangeRateRepositoryTests {
 
     let mockSession = MockURLSession()
