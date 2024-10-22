@@ -30,6 +30,19 @@ final class CurrencySelectorViewModel: ObservableObject {
         }
     }
 
-    func load() throws {}
-    func toggle(_ currency: Currency) throws {}
+    func load() throws {
+        currencies = try currencyRepository.allCurrencies()
+        let selected = try manageCurrenciesUseCase.loadSelected()
+        selectedCodes = Set(selected.map(\.code))
+    }
+
+    func toggle(_ currency: Currency) throws {
+        if selectedCodes.contains(currency.code) {
+            try manageCurrenciesUseCase.remove(code: currency.code)
+            selectedCodes.remove(currency.code)
+        } else {
+            try manageCurrenciesUseCase.add(currency)
+            selectedCodes.insert(currency.code)
+        }
+    }
 }
