@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct CurrencyApp: App {
+    @StateObject private var coordinator = AppCoordinator()
+
     var body: some Scene {
         WindowGroup {
-            
+            HomeView()
+                .environmentObject(coordinator)
         }
     }
 }
