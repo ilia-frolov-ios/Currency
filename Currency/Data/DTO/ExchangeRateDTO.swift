@@ -6,14 +6,14 @@ import Foundation
 
 struct ExchangeRateDTO: Decodable {
     let base: String
-    let timestamp: TimeInterval
+    let date: String
     let rates: [String: Double]
 
     var exchangeRate: ExchangeRate {
         ExchangeRate(
             base: base,
             rates: rates,
-            timestamp: Date(timeIntervalSince1970: timestamp)
+            timestamp: Date()
         )
     }
 }

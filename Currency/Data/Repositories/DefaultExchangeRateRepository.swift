@@ -6,14 +6,14 @@ import Foundation
 
 struct DefaultExchangeRateRepository: ExchangeRateRepository {
     private let session: URLSessionProtocol
-    private let baseURL = "https://api.exchangeratesapi.io/v1/latest"
+    private let baseURL = "https://api.frankfurter.app/latest"
 
     init(session: URLSessionProtocol = URLSession.shared) {
         self.session = session
     }
 
     func fetchRates(base: String) async throws -> ExchangeRate {
-        guard let url = URL(string: "\(baseURL)?base=\(base)") else {
+        guard let url = URL(string: "\(baseURL)?from=\(base)") else {
             throw ExchangeRateRepositoryError.invalidData
         }
 
