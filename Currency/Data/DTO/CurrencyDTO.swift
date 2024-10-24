@@ -8,14 +8,14 @@ struct CurrencyDTO: Decodable {
     let code: String
     let name: String
     let symbol: String
-    let flagURL: String?
+    let flag: String?
 
     var currency: Currency {
         Currency(
             code: code,
             name: name,
             symbol: symbol,
-            flagURL: flagURL.flatMap(URL.init)
+            flagURL: flag.flatMap(URL.init)
         )
     }
 }
