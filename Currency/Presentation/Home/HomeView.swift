@@ -44,28 +44,23 @@ struct HomeView: View {
     // MARK: - Header
 
     private var header: some View {
-        HStack(alignment: .center) {
+        VStack(alignment: .leading, spacing: 12) {
             Button {
                 coordinator.navigate(to: .currencySelector)
             } label: {
                 Image("icAdd")
                     .resizable()
-                    .frame(width: 36, height: 36)
+                    .frame(width: 28, height: 28)
             }
-            Spacer()
-        }
-        .padding(.horizontal, 20)
-        .padding(.top, 16)
-        .padding(.bottom, 8)
-        .overlay(
+
             Text("Currency")
                 .font(.system(size: 34, weight: .bold))
                 .foregroundStyle(Color("TextPrimary"))
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 20)
-                .offset(y: 40)
-        )
-        .padding(.bottom, 40)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .padding(.bottom, 12)
     }
 
     // MARK: - Search
