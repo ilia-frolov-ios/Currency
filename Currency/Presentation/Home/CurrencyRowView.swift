@@ -7,25 +7,25 @@ import SwiftUI
 struct CurrencyRowView: View {
     let selected: SelectedCurrency
     let imageCache: ImageCacheService
+    let isBase: Bool
 
     @State private var flag: UIImage? = nil
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 14) {
             flagView
-            VStack(alignment: .leading, spacing: 2) {
-                Text(selected.currency.code)
-                    .font(.headline)
-                Text(selected.currency.name)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+            Text(selected.currency.name)
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(isBase ? .black : Color("TextPrimary"))
             Spacer()
             Text(formattedValue)
-                .font(.headline)
-                .monospacedDigit()
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(isBase ? .black : Color("TextPrimary"))
         }
-        .padding(.vertical, 4)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+        .background(isBase ? Color("AccentYellow") : Color("CardBackground"))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
         .task {
             await loadFlag()
         }
@@ -38,11 +38,11 @@ struct CurrencyRowView: View {
                     .resizable()
                     .scaledToFill()
             } else {
-                Color.secondary.opacity(0.2)
+                Color.gray.opacity(0.3)
             }
         }
-        .frame(width: 40, height: 27)
-        .clipShape(RoundedRectangle(cornerRadius: 4))
+        .frame(width: 36, height: 36)
+        .clipShape(Circle())
     }
 
     private var formattedValue: String {
@@ -50,7 +50,8 @@ struct CurrencyRowView: View {
         formatter.numberStyle = .decimal
         formatter.maximumFractionDigits = 2
         formatter.minimumFractionDigits = 2
-        return "\(selected.currency.symbol)\(formatter.string(from: NSNumber(value: selected.convertedValue)) ?? "0.00")"
+        let value = formatter.string(from: NSNumber(value: selected.convertedValue)) ?? "0.00"
+        return "\(value) \(selected.currency.symbol)"
     }
 
     private func loadFlag() async {
