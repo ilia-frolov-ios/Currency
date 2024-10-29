@@ -104,33 +104,29 @@ struct HomeView: View {
     }
 
     private var currencyList: some View {
-        ScrollView {
-            LazyVStack(spacing: 10) {
-                ForEach(filteredCurrencies) { selected in
-                    CurrencyRowView(
-                        selected: selected,
-                        imageCache: DIContainer.shared.imageCache,
-                        isBase: selected.currency.code == filteredCurrencies.first?.currency.code
-                    )
-                    .onTapGesture {
-                        Task { await viewModel.select(selected) }
-                    }
-                    .contextMenu {
-                        Button(role: .destructive) {
-                            if let index = viewModel.selectedCurrencies.firstIndex(where: {
-                                $0.id == selected.id
-                            }) {
-                                viewModel.remove(at: IndexSet(integer: index))
-                            }
-                        } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
-                    }
+        List {
+            ForEach(filteredCurrencies) { selected in
+                CurrencyRowView(
+                    selected: selected,
+                    imageCache: DIContainer.shared.imageCache,
+                    isBase: selected.id == viewModel.selectedCurrencies.first?.id
+                )
+                .onTapGesture {
+                    Task { await viewModel.select(selected) }
                 }
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+                .listRowInsets(EdgeInsets(top: 5, leading: 20, bottom: 5, trailing: 20))
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 20)
+            .onDelete { offsets in
+                viewModel.remove(at: offsets)
+            }
+            .onMove { source, destination in
+                viewModel.move(from: source, to: destination)
+            }
         }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
     }
 
     private var emptyView: some View {
