@@ -46,6 +46,9 @@ struct CurrencyRowView: View {
     }
 
     private var formattedValue: String {
+        guard selected.convertedValue > 0 else {
+            return "N/A"
+        }
         let formatter = NumberFormatter()
         formatter.numberStyle = .decimal
         formatter.maximumFractionDigits = 2
