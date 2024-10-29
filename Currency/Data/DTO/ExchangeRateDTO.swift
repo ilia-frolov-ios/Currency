@@ -6,7 +6,7 @@ import Foundation
 
 struct ExchangeRateDTO: Decodable {
     let base: String
-    let date: String
+    let date: String?
     let rates: [String: Double]
 
     var exchangeRate: ExchangeRate {

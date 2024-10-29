@@ -32,7 +32,6 @@ struct ExchangeRateRepositoryTests {
         """
         {
             "base": "\(base)",
-            "timestamp": 1234567890,
             "rates": {
                 "EUR": 0.92,
                 "CZK": 23.1
