@@ -5,11 +5,14 @@ import SwiftUI
 // MARK: - CurrencyRowView
 
 struct CurrencyRowView: View {
+    
+    // MARK: - Properties
+    
     let selected: SelectedCurrency
     let imageCache: ImageCacheService
     let isBase: Bool
 
-    @State private var flag: UIImage? = nil
+    @State private var flagImage: Image? = nil
 
     var body: some View {
         HStack(spacing: 14) {
@@ -30,11 +33,13 @@ struct CurrencyRowView: View {
             await loadFlag()
         }
     }
+    
+    // MARK: - Private properties
 
     private var flagView: some View {
         Group {
-            if let flag {
-                Image(uiImage: flag)
+            if let flagImage {
+                flagImage
                     .resizable()
                     .scaledToFill()
             } else {
@@ -59,6 +64,8 @@ struct CurrencyRowView: View {
 
     private func loadFlag() async {
         guard let url = selected.currency.flagURL else { return }
-        flag = try? await imageCache.image(for: url)
+        guard let data = try? await imageCache.imageData(for: url) else { return }
+        guard let uiImage = UIImage(data: data) else { return }
+        flagImage = Image(uiImage: uiImage)
     }
 }

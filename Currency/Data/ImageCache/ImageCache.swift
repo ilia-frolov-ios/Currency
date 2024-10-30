@@ -1,9 +1,9 @@
 //
 
-import UIKit
+import Foundation
 
-// MARK: - ImageCache
+// MARK: - ImageCacheService
 
 protocol ImageCacheService {
-    func image(for url: URL) async throws -> UIImage
+    func imageData(for url: URL) async throws -> Data
 }

@@ -9,7 +9,7 @@ struct CurrencySelectorCardView: View {
     let isSelected: Bool
     let imageCache: ImageCacheService
 
-    @State private var flag: UIImage? = nil
+    @State private var flagImage: Image? = nil
 
     var body: some View {
         VStack(spacing: 8) {
@@ -38,8 +38,8 @@ struct CurrencySelectorCardView: View {
 
     private var flagView: some View {
         Group {
-            if let flag {
-                Image(uiImage: flag)
+            if let flagImage {
+                flagImage
                     .resizable()
                     .scaledToFill()
             } else {
@@ -52,6 +52,8 @@ struct CurrencySelectorCardView: View {
 
     private func loadFlag() async {
         guard let url = currency.flagURL else { return }
-        flag = try? await imageCache.image(for: url)
+        guard let data = try? await imageCache.imageData(for: url) else { return }
+        guard let uiImage = UIImage(data: data) else { return }
+        flagImage = Image(uiImage: uiImage)
     }
 }

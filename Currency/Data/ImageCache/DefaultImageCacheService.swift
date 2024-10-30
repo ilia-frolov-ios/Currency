@@ -1,20 +1,20 @@
 //
 
-import UIKit
+import Foundation
 
 // MARK: - DefaultImageCacheService
 
 final class DefaultImageCacheService: ImageCacheService {
-    private let cache = NSCache<NSURL, UIImage>()
+    private let cache = NSCache<NSURL, NSData>()
     private let session: URLSessionProtocol
 
     init(session: URLSessionProtocol = URLSession.shared) {
         self.session = session
     }
 
-    func image(for url: URL) async throws -> UIImage {
+    func imageData(for url: URL) async throws -> Data {
         if let cached = cache.object(forKey: url as NSURL) {
-            return cached
+            return cached as Data
         }
 
         let (data, response) = try await session.data(from: url)
@@ -24,11 +24,7 @@ final class DefaultImageCacheService: ImageCacheService {
             throw ImageCacheServiceError.invalidResponse
         }
 
-        guard let image = UIImage(data: data) else {
-            throw ImageCacheServiceError.invalidData
-        }
-
-        cache.setObject(image, forKey: url as NSURL)
-        return image
+        cache.setObject(data as NSData, forKey: url as NSURL)
+        return data
     }
 }

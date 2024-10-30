@@ -1,18 +1,18 @@
 //
 
-import UIKit
+import Foundation
 @testable import Currency
 
 // MARK: - MockImageCacheService
 
 final class MockImageCacheService: ImageCacheService, @unchecked Sendable {
-    var stubbedImage: UIImage?
+    var stubbedData: Data?
     var stubbedError: Error?
     private(set) var requestedURLs: [URL] = []
 
-    func image(for url: URL) async throws -> UIImage {
+    func imageData(for url: URL) async throws -> Data {
         requestedURLs.append(url)
         if let error = stubbedError { throw error }
-        return stubbedImage!
+        return stubbedData!
     }
 }
