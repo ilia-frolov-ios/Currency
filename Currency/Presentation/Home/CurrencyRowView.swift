@@ -29,25 +29,16 @@ struct CurrencyRowView: View {
         .padding(.vertical, 14)
         .background(isBase ? Color("AccentYellow") : Color("CardBackground"))
         .clipShape(RoundedRectangle(cornerRadius: 16))
-        .task {
-            await loadFlag()
-        }
     }
     
     // MARK: - Private properties
 
     private var flagView: some View {
-        Group {
-            if let flagImage {
-                flagImage
-                    .resizable()
-                    .scaledToFill()
-            } else {
-                Color.gray.opacity(0.3)
-            }
-        }
-        .frame(width: 36, height: 36)
-        .clipShape(Circle())
+        FlagImageView(
+            url: selected.currency.flagURL,
+            imageCache: imageCache,
+            size: 36
+        )
     }
 
     private var formattedValue: String {
@@ -60,9 +51,5 @@ struct CurrencyRowView: View {
         formatter.minimumFractionDigits = 2
         let value = formatter.string(from: NSNumber(value: selected.convertedValue)) ?? "0.00"
         return "\(value) \(selected.currency.symbol)"
-    }
-
-    private func loadFlag() async {
-        flagImage = await loadFlag(from: selected.currency.flagURL, imageCache: imageCache)
     }
 }

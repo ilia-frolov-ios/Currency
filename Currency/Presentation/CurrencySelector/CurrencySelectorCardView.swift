@@ -31,26 +31,13 @@ struct CurrencySelectorCardView: View {
         .frame(width: 110, height: 150)
         .background(isSelected ? Color("AccentYellow") : Color("CardBackground"))
         .clipShape(RoundedRectangle(cornerRadius: 20))
-        .task {
-            await loadFlag()
-        }
     }
 
     private var flagView: some View {
-        Group {
-            if let flagImage {
-                flagImage
-                    .resizable()
-                    .scaledToFill()
-            } else {
-                Color.gray.opacity(0.3)
-            }
-        }
-        .frame(width: 56, height: 56)
-        .clipShape(Circle())
-    }
-
-    private func loadFlag() async {
-        flagImage = await loadFlag(from: currency.flagURL, imageCache: imageCache)
+        FlagImageView(
+            url: currency.flagURL,
+            imageCache: imageCache,
+            size: 36
+        )
     }
 }
