@@ -63,9 +63,6 @@ struct CurrencyRowView: View {
     }
 
     private func loadFlag() async {
-        guard let url = selected.currency.flagURL else { return }
-        guard let data = try? await imageCache.imageData(for: url) else { return }
-        guard let uiImage = UIImage(data: data) else { return }
-        flagImage = Image(uiImage: uiImage)
+        flagImage = await loadFlag(from: selected.currency.flagURL, imageCache: imageCache)
     }
 }
