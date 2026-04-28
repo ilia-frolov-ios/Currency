@@ -7,15 +7,6 @@ import SwiftUI
 struct HomeView: View {
     @StateObject private var viewModel = DIContainer.shared.makeHomeViewModel()
     @EnvironmentObject private var coordinator: AppCoordinator
-    @State private var searchQuery = ""
-
-    var filteredCurrencies: [SelectedCurrency] {
-        guard !searchQuery.isEmpty else { return viewModel.selectedCurrencies }
-        return viewModel.selectedCurrencies.filter {
-            $0.currency.name.localizedCaseInsensitiveContains(searchQuery) ||
-            $0.currency.code.localizedCaseInsensitiveContains(searchQuery)
-        }
-    }
 
     var body: some View {
         NavigationStack(path: $coordinator.path) {
@@ -35,6 +26,7 @@ struct HomeView: View {
                     CurrencySelectorView()
                 }
             }
+            .searchable(text: $viewModel.searchQuery)
             .task {
                 await viewModel.loadCurrencies()
             }
@@ -69,7 +61,7 @@ struct HomeView: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(Color("TextSecondary"))
-            TextField("Search", text: $searchQuery)
+            TextField("Search", text: $viewModel.searchQuery)
                 .foregroundStyle(Color("TextPrimary"))
                 .tint(Color("AccentYellow"))
         }
@@ -105,7 +97,7 @@ struct HomeView: View {
 
     private var currencyList: some View {
         List {
-            ForEach(filteredCurrencies) { selected in
+            ForEach(viewModel.filteredCurrencies) { selected in
                 CurrencyRowView(
                     selected: selected,
                     imageCache: DIContainer.shared.imageCache,

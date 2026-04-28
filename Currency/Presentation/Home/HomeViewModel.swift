@@ -11,6 +11,15 @@ final class HomeViewModel: ObservableObject {
     @Published private(set) var selectedCurrencies: [SelectedCurrency] = []
     @Published private(set) var isLoading: Bool = false
     @Published private(set) var error: String? = nil
+    @Published var searchQuery: String = ""
+
+    var filteredCurrencies: [SelectedCurrency] {
+        guard !searchQuery.isEmpty else { return selectedCurrencies }
+        return selectedCurrencies.filter {
+            $0.currency.name.localizedCaseInsensitiveContains(searchQuery) ||
+            $0.currency.code.localizedCaseInsensitiveContains(searchQuery)
+        }
+    }
 
     private let fetchRatesUseCase: FetchRatesUseCase
     private let manageCurrenciesUseCase: ManageCurrenciesUseCase
