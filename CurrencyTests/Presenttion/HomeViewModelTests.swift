@@ -123,4 +123,56 @@ struct HomeViewModelTests {
 
         #expect(mockManage.reorderedCodes == ["EUR", "USD"])
     }
+    
+    // MARK: - filteredCurrencies
+
+    @Test("filteredCurrencies returns all when query is empty")
+    func filteredReturnsAllWhenEmpty() async throws {
+        mockManage.stubbedCurrencies = [usd, eur]
+        mockFetchRates.stubbedRates = ExchangeRate(
+            base: "USD",
+            rates: ["EUR": 0.92],
+            timestamp: Date()
+        )
+        mockConvert.stubbedResult = ["EUR": 0.92]
+        await sut.loadCurrencies()
+
+        sut.searchQuery = ""
+
+        #expect(sut.filteredCurrencies.count == 2)
+    }
+
+    @Test("filteredCurrencies filters by currency name")
+    func filteredByName() async throws {
+        mockManage.stubbedCurrencies = [usd, eur]
+        mockFetchRates.stubbedRates = ExchangeRate(
+            base: "USD",
+            rates: ["EUR": 0.92],
+            timestamp: Date()
+        )
+        mockConvert.stubbedResult = ["EUR": 0.92]
+        await sut.loadCurrencies()
+
+        sut.searchQuery = "euro"
+
+        #expect(sut.filteredCurrencies.count == 1)
+        #expect(sut.filteredCurrencies.first?.currency.code == "EUR")
+    }
+
+    @Test("filteredCurrencies filters by currency code")
+    func filteredByCode() async throws {
+        mockManage.stubbedCurrencies = [usd, eur]
+        mockFetchRates.stubbedRates = ExchangeRate(
+            base: "USD",
+            rates: ["EUR": 0.92],
+            timestamp: Date()
+        )
+        mockConvert.stubbedResult = ["EUR": 0.92]
+        await sut.loadCurrencies()
+
+        sut.searchQuery = "USD"
+
+        #expect(sut.filteredCurrencies.count == 1)
+        #expect(sut.filteredCurrencies.first?.currency.code == "USD")
+    }
 }
